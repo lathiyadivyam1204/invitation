@@ -234,7 +234,7 @@ const FIELDS=[
 ['date','Wedding date','2027-01-01','date'],['time','Wedding time','10:30','time'],
 ['venue','Venue','Bhavnagar, Gujarat'],['address','Exact address (also used by the map)','Bhavnagar, Gujarat, India'],
 ['mapPin','Map pin: latitude, longitude (optional)','21.640687848727808, 72.26273118631566'],
-['wa','WhatsApp number with country code, e.g. 919800000000',''],
+['wa','WhatsApp number with country code, e.g. 919800000000','919265565660'],
 ['msgGu','Gujarati message','શ્રી ગણેશજીની કૃપાથી અમારા પરિવારમાં શુભ લગ્ન પ્રસંગ નિર્ધાર્યો છે. આ મંગલ અવસરે સહપરિવાર પધારી નવદંપતીને આશીર્વાદ આપવા ભાવભર્યું આમંત્રણ.','area'],
 ['msgEn','English message','With the blessings of Lord Ganesha, we warmly invite you and your family to celebrate our wedding and bless the couple.','area']
 ];
@@ -274,9 +274,9 @@ function render(){
     return card;
   }));
   ['maroon','gold','ivory'].forEach(c=>document.documentElement.style.setProperty('--'+c,data[c]));
-  $('#hero').style.backgroundImage=data.heroImg?`linear-gradient(#fff9,#fff9),url(${data.heroImg})`:'';
+  $('#hero').style.backgroundImage=data.heroImg?`linear-gradient(#fff9,#fff9),url(${data.heroImg})`:`linear-gradient(#ffffff55,#ffffff55),url('images/hero.jpg')`;
   $('#hero').classList.toggle('photo',!!data.heroImg);
-  document.body.style.background=data.pageImg?`linear-gradient(#fff8e7dd,#fff8e7dd),url(${data.pageImg}) center/cover fixed`:'';
+  document.body.style.background=data.pageImg?`linear-gradient(#fff8e7dd,#fff8e7dd),url(${data.pageImg}) center/cover fixed`:`linear-gradient(#fff8e7aa,#fff8e7aa),url('images/page.jpg') center/cover fixed`;
   const q=encodeURIComponent(data.mapPin.trim()||data.address);
   $('#map').src='https://maps.google.com/maps?q='+q+'&output=embed';
   $('#dir').href='https://www.google.com/maps/dir/?api=1&destination='+q;
@@ -391,7 +391,7 @@ function openPanel(){
   $('#panel').showModal();
 }
 function unlock(){
-  if($('#pass').value!=='Lathiya1204'){$('#err').textContent='Wrong password. Please try again.';return}
+  if($('#pass').value!=='1290'){$('#err').textContent='Wrong password. Please try again.';return}
   $('#login').close();openPanel();
 }
 $('#ok').onclick=unlock;
